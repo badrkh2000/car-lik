@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Location de voitures | Réservez votre voiture dès maintenant avec CAR-LIK.">
+    <link rel="stylesheet" href="css/voiture.css" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      .sidebar {
+        position: fixed;
+        height: 100%;
+        width: 240px;
+        background: linear-gradient(175deg, rgb(19, 19, 19) 0%, rgba(163,163,163,0.9) 30%, rgba(117,117,117,1) 56%, rgba(0, 0, 0, 0.956) 76%);
+        transition: all 0.5s ease;
+      }
+      .sidebar.active {
+        width: 60px;
+      }
+      .sidebar .logo-details {
+        height: 80px;
+        display: flex;
+        align-items: center;
+      }
+      .sidebar .logo-details i {
+        font-size: 28px;
+        font-weight: 500;
+        color: #fff;
+        min-width: 60px;
+        text-align: center;
+      }
+      .sidebar .logo-details .logo_name {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 500;
+      }
+      .sidebar .nav-links {
+        margin-top: 10px;
+      }
+      .sidebar .nav-links li {
+        position: relative;
+        list-style: none;
+        height: 50px;
+      }
+      .sidebar .nav-links li a {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        transition: all 0.4s ease;
+      }
+      .sidebar .nav-links li a.active,
+      .sidebar .nav-links li a:hover {
+        background: #857676;
+      }
+      .sidebar .nav-links li i {
+        min-width: 60px;
+        text-align: center;
+        font-size: 18px;
+        color: #fff;
+      }
+      .sidebar .nav-links li a .links_name {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .sidebar .nav-links .log_out {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+      }
+      .home-section nav .search-box {
+  position: relative;
+  height: 50px;
+  max-width: 550px;
+  width: 100%;
+  margin: 0 20px;
+}
+nav .search-box input {
+  height: 100%;
+  width: 100%;
+  outline: none;
+  background: #f5f6fa;
+  border: 2px solid #efeef1;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+}
+nav .search-box .bx-search {
+  position: absolute;
+  height: 40px;
+  width: 40px;
+  background: #2697ff;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  line-height: 40px;
+  text-align: center;
+  color: #fff;
+  font-size: 22px;
+  transition: all 0.4 ease;
+}
+      .home-section {
+        position: relative;
+        background: #f5f5f5;
+        min-height: 100vh;
+        width: calc(100% - 240px);
+        left: 240px;
+        transition: all 0.5s ease;
+      }
+      .sidebar.active ~ .home-section {
+        width: calc(100% - 60px);
+        left: 60px;
+      }
+      .home-section nav {
+        display: flex;
+        justify-content: space-between;
+        height: 80px;
+        background: #fff;
+        align-items: center;
+        position: fixed;
+        width: calc(100% - 240px);
+        left: 240px;
+        z-index: 100;
+        padding: 0 20px;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+        transition: all 0.5s ease;
+      }
+      .sidebar.active ~ .home-section nav {
+        left: 60px;
+        width: calc(100% - 60px);
+      }
+      .home-section .container {
+        position: relative;
+        padding-top: 104px;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        align-items: center;
+      }
+      .car-card {
+        background: linear-gradient(175deg, rgb(62, 59, 59) 0%, rgba(189, 186, 186, 0.9) 30%, rgb(218, 216, 216) 56%, rgba(0, 0, 0, 0.956) 76%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        width: 450px;
+        text-align: left;
+        position: relative;
+        margin: 20px;
+        margin-right: 10%;
+        height: 500px;
+      }
+      .car-card:hover {
+        color: aqua;
+      }
+      .car-card img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .kilometrage{
+          font-size: 3px; 
+      }
+      .price {
+        font-size: 15px;
+        font-weight: bold;
+        color: #FFD700;
+      }
+      .details {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .details i {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        color: #f4f4f4;
+      }
+      .icon-text {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .kilometrage {
+        color: rgb(244, 244, 244);
+        font-size: 14px;
+      }
+      .car-card .price span {
+          text-decoration: line-through;
+        color: rgb(159, 159, 159);
+        font-size: 13px;
+      }
+      button {
+        font-size: 12px;
+        display: inline-block;
+        outline: 0;
+        border: 0;
+        cursor: pointer;
+        will-change: box-shadow,transform;
+        background: radial-gradient( 100% 100% at 100% 0%, #292929 0%, #78bad6 100% );
+        padding: 0 2em;
+        border-radius: 0.9em;
+        color: #fff;
+        height: 2em;
+       right: 20px;
+      }
+      button:hover {
+        transform: translateY(-0.1em);
+      }
+      .modal-fourmi {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: 70px;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+          }
+      .regi-container {
+        position: relative;
+        max-width: 1000px;
+        margin: 50px auto;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(175deg, rgb(48, 46, 46) 0%, rgba(223, 223, 223, 0.9) 30%, rgb(227, 222, 222) 56%, rgba(0, 0, 0, 0.956) 76%);
+        animation: slideDown 0.4s ease;
+      }
+      .galle-container {
+        padding: 20px;
+        width: 400px;
+        border-right: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .fade {
+        opacity: 0;
+      }
+      .main-image img {
+        width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+        opacity: 1;
+      }
+      .clse-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        color: rgb(250, 2, 2);
+        cursor: pointer;
+        transition: color 0.3s;
+        z-index: 10;
+      }
+      .rester-right {
+        flex: 1;
+        padding: 40px;
+        color: black;
+        background: linear-gradient(175deg, rgb(19, 19, 19) 0%, rgba(223, 223, 223, 0.9) 30%, rgb(164, 163, 163) 56%, rgba(0, 0, 0, 0.956) 76%);
+      }
+      .rester-right h3 {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .bul-image img {
+        width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .bnails {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+      }
+      .bnails img {
+        width: 30%;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+      .bnails img:hover {
+        transform: scale(1.05);
+      }
+      .thumb.active {
+        border: 2px solid #3b82f6;
+      }
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes slideDown {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      @media (max-width: 1024px) {
+        .container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: repeat(1, 1fr);
+        }
+        .car-card {
+          width: 100%;
+          margin-left: 0;
+          margin-right: 0;
+        }
+      }
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: repeat(1, 1fr);
+          padding: 0 10px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+        }
+        .car-card {
+          width: 90%;
+          margin: 10px 0;
+          padding: 20px;
+        }
+        nav {
+          padding: 0 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="logo-details">
+        <i class='bx bxs-doughnut-chart'></i>
+        <span class="logo_name">EN-VOITURE</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="Entrepris1.html"><i class='bx bxl-html5'></i><span class="links_name">Entreprise 1</span></a></li>
+        <li><a href="Entrepris2.html"><i class='bx bxl-vuejs'></i><span class="links_name">Entreprise 2</span></a></li>
+        <li><a href="Entrepris3.html" class="active"><i class='bx bxl-joomla'></i><span class="links_name">Entreprise 3</span></a></li>
+        <li><a href="#"><i class='bx bxl-redux'></i><span class="links_name">Entreprise 4</span></a></li>
+        <li><a href="#"><i class='bx bxl-mailchimp'></i><span class="links_name">Entreprise 5</span></a></li>
+        <li><a href="#"><i class='bx bxl-spring-boot'></i><span class="links_name">Entreprise 6</span></a></li>
+      </ul>
+    </div>
+
+    <section class="home-section">
+      <nav>
+        <div class="sidebar-button">
+          <i class="bx bx-menu sidebarBtn"></i>
+          <a href="index.html"><img src="images/Logo-removebg-preview.png" alt="Logo" height="70" width="70"></a>
+          <span class="dashboard">CAR-LIK</span>
+        </div>
+        <div class="search-box">
+          <input type="text" placeholder="Recherche..." />
+          <i class="bx bx-search"></i>
+        </div>
+      </nav>
+
+      <div class="filter-bar">
+        <select>
+          <option>Toutes les voitures</option>
+          <option>Automatique</option>
+          <option>Manuelle</option>
+          <option>Prix  400DH</option>
+        </select>
+      </div>
+
+      <div class="container">
+        <!-- السيارة الأولى -->
+        <div class="car-card">
+          <h2>DACIA LOGANE</h2>
+          <p>Modèle 2024 | Compact Berline Automatique</p>
+          <img src="voiture/dacia-LOGANE24.png" loading="lazy" alt="Dacia Logane">
+          <div class="details">
+            <span><i class='bx bxs-user-check'></i> 5</span>
+            <span><i class='bx bx-gas-pump'></i> | Diesel</span>
+            <span><i class='bx bx-sitemap'></i> | Automatique</span>
+          </div>
+          <p class="kilometrage">✔ Kilométrage illimité disponible</p>
+          <p class="price">400DH /jour | <span>550DH total</span></p>
+          <button onclick="openModal('modal-1')" class="btn-primary">Réserver maintenant</button>
+        
+          <div id="modal-1" class="modal-fourmi">
+            <div class="regi-container">
+              <div class="clse-btn" onclick="closeModal('modal-1')">
+                <i class='bx bx-x'></i>
+              </div>
+              
+              <div class="galle-container">
+                <div class="bul-image">
+                  <img id="current-1" src="voiture/dacia-LOGANE24.png" alt="Main Car Image">
+                </div>
+                <div class="bnails">
+                  <img src="voiture/dacia-LOGANE24.png" alt="Car 1" class="thumb active" data-target="current-1">
+                  <img src="img/dacia_logan/1.webp" alt="Car 2" class="thumb" data-target="current-1">
+                  <img src="img/dacia_logan/2.webp" alt="Car 3" class="thumb" data-target="current-1">
+                </div>
+              </div>
+              
+              <div class="rester-right">
+                <h3>Réservez votre véhicule</h3>
+               
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <div class="col">
+                            <label for="firstName-1" class="form-label">Nom</label>
+                            <input type="text" id="firstName-1" name="nom" class="form-control" placeholder=" NOM">
+                        </div>
+                        <div class="col">
+                            <label for="lastName-1" class="form-label">Prénom</label>
+                            <input type="text" id="lastName-1" name="prenom" class="form-control" placeholder="Prénom">
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="mb-3">
+                        <label for="phone-1" class="form-label">Téléphone</label>
+                        <input type="tel" id="phone-1" name="telephone" class="form-control" placeholder="06 XXXXXXXX">
+                    </div>
+                    
+                    <select name="type_vehicule" class="form-control" required>
+                       
+                        <option value="DACIA LOGANE">DACIA LOGANE</option>
+                       
+                    </select>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <div class="col">
+                            <label for="startDate-1" class="form-label">Date de départ</label>
+                            <input type="text" id="startDate-1" name="date_depart" class="form-control flatpickr" placeholder="Date de départ">
+                        </div>
+                        <div class="col">
+                            <label for="returnDate-1" class="form-label">Date de retour</label>
+                            <input type="text" id="returnDate-1" name="date_retour" class="form-control flatpickr" placeholder="Date de retour">
+                        </div>
+                    </div>
+                    
+                    <div class="che">
+                        <label><input type="checkbox" name="lieu_different"> Lieu de retour différent</label>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary py-2">
+                            <i class='bx bx-calendar-check'></i> Confirmer la réservation
+                        </button>
+                    </div>
+                </form>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- السيارة الثانية -->
+        <div class="car-card">
+          <h2>KAI SPORTAGE</h2>
+          <p>Modèle 2024 | Compact Berline Automatique</p>
+          <img src="voiture/kai_sportage.png" loading="lazy" alt="Kai Sportage">
+          <div class="details">
+            <span><i class='bx bxs-user-check'></i> 5</span>
+            <span><i class='bx bx-gas-pump'></i> | Diesel</span>
+            <span><i class='bx bx-sitemap'></i> | Automatique</span>
+          </div>
+          <p class="kilometrage">✔ Kilométrage illimité disponible</p>
+          <p class="price">450DH /jour | <span>550DH total</span></p>
+          <button onclick="openModal('modal-2')" class="btn-primary">Réserver maintenant</button>
+          
+          <div id="modal-2" class="modal-fourmi">
+            <div class="regi-container">
+              <div class="clse-btn" onclick="closeModal('modal-2')">
+                <i class='bx bx-x'></i>
+              </div>
+              
+              <div class="galle-container">
+                <div class="bul-image">
+                  <img id="current-2" src="voiture/kai_sportage.png" alt="Main Car Image">
+                </div>
+                <div class="bnails">
+                  <img src="voiture/kai_sportage.png" alt="Car 1" class="thumb active" data-target="current-2">
+                  <img src="img/Kai_sportag/1.jpeg" alt="Car 2" class="thumb" data-target="current-2">
+                  <img src="img/Kai_sportag/2.jpeg" alt="Car 3" class="thumb" data-target="current-2">
+                </div>
+              </div>
+              
+              <div class="rester-right">
+                <h3>Service de Location</h3>
+                <form>
+                  <div style="display: flex; gap: 10px;">
+                    <div class="col">
+                      <label for="firstName-2" class="form-label">Nom</label>
+                      <input type="text" id="firstName-2" name="nom" class="form-control" placeholder=" NOM">
+                  </div>
+                  <div class="col">
+                      <label for="lastName-2" class="form-label">Prénom</label>
+                      <input type="text" id="lastName-2" name="prenom" class="form-control" placeholder="Prénom">
+                  </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="phone-2" class="form-label">Téléphone</label>
+                    <input type="tel" id="phone-2" name="telephone" class="form-control" placeholder="06 XXXXXXXX">
+                </div>
+                
+                <select name="type_vehicule" class="form-control" required>
+                   
+                    <option value="DACIA LOGANE">kai sportage</option>
+                   
+                </select>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                  <div class="col">
+                      <label for="startDate-2" class="form-label">Date de départ</label>
+                      <input type="text" id="startDate-2" name="date_depart" class="form-control flatpickr" placeholder="Date de départ">
+                  </div>
+                  <div class="col">
+                      <label for="returnDate-1" class="form-label">Date de retour</label>
+                      <input type="text" id="returnDate-2" name="date_retour" class="form-control flatpickr" placeholder="Date de retour">
+                  </div>
+              </div>
+              <div class="che">
+                <label><input type="checkbox" name="lieu_different"> Lieu de retour différent</label>
+            </div>
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary py-2">
+                  <i class='bx bx-calendar-check'></i> Confirmer la réservation
+              </button>
+          </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- السيارة الثالثة -->
+        <div class="car-card">
+          <h2>RENAULT Clio 5</h2>
+          <p>Modèle 2024 | Compact Berline Automatique</p>
+          <img src="voiture/clio-5.png" loading="lazy" alt="Clio 5">
+          <div class="details">
+            <span><i class='bx bxs-user-check'></i> 5</span>
+            <span><i class='bx bx-gas-pump'></i> | Diesel</span>
+            <span><i class='bx bx-sitemap'></i> | Automatique</span>
+          </div>
+          <p class="kilometrage">✔ Kilométrage illimité disponible</p>
+          <p class="price">450DH /jour | <span>550DH total</span></p>
+          <button onclick="openModal('modal-3')" class="btn-primary">Réserver maintenant</button>
+          
+          <div id="modal-3" class="modal-fourmi">
+            <div class="regi-container">
+              <div class="clse-btn" onclick="closeModal('modal-3')">
+                <i class='bx bx-x'></i>
+              </div>
+              
+              <div class="galle-container">
+                <div class="bul-image">
+                  <img id="current-3" src="voiture/clio-5.png" alt="Main Car Image">
+                </div>
+                <div class="bnails">
+                  <img src="voiture/clio-5.png" alt="Car 1" class="thumb active" data-target="current-3">
+                  <img src="img/clio/clio-1.jpg" alt="Car 2" class="thumb" data-target="current-3">
+                  <img src="img/clio/clio-2.jpg" alt="Car 3" class="thumb" data-target="current-3">
+                </div>
+              </div>
+              
+              <div class="rester-right">
+                <h3>Service de Location</h3>
+                <form>
+                  <div style="display: flex; gap: 10px;">
+                    <div class="col">
+                        <label for="firstName-3" class="form-label">Nom</label>
+                        <input type="text" id="firstName-3" name="nom" class="form-control" placeholder=" NOM">
+                    </div>
+                    <div class="col">
+                        <label for="lastName-3" class="form-label">Prénom</label>
+                        <input type="text" id="lastName-3" name="prenom" class="form-control" placeholder="Prénom">
+                    </div>
+                </div>
+                <div class="mb-3">
+                  <label for="phone-3" class="form-label">Téléphone</label>
+                  <input type="tel" id="phone-3" name="telephone" class="form-control" placeholder="06 XXXXXXXX">
+              </div>
+              
+              <select name="type_vehicule" class="form-control" required>
+                 
+                  <option value="DACIA LOGANE">Renault Clio 5</option>
+                 
+              </select>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <div class="col">
+                    <label for="startDate-3" class="form-label">Date de départ</label>
+                    <input type="text" id="startDate-3" name="date_depart" class="form-control flatpickr" placeholder="Date de départ">
+                </div>
+                <div class="col">
+                    <label for="returnDate-3" class="form-label">Date de retour</label>
+                    <input type="text" id="returnDate-1" name="date_retour" class="form-control flatpickr" placeholder="Date de retour">
+                </div>
+            </div>
+            <div class="che">
+              <label><input type="checkbox" name="lieu_different"> Lieu de retour différent</label>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary py-2">
+                <i class='bx bx-calendar-check'></i> Confirmer la réservation
+            </button>
+        </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <h2>DACIA DUSTER</h2>
+          <p>Modèle 2024 | Compact Berline Automatique</p>
+          <img src="voiture/dasia-dostre.png" loading="lazy" alt="Dacia DUSTER">
+          <div class="details">
+            <span><i class='bx bxs-user-check'></i> 5</span>
+            <span><i class='bx bx-gas-pump'></i> | Diesel</span>
+            <span><i class='bx bx-sitemap'></i> | Automatique</span>
+          </div>
+          <p class="kilometrage">✔ Kilométrage illimité disponible</p>
+          <p class="price">400DH /jour | <span>550DH total</span></p>
+          <button onclick="openModal('modal-4')" class="btn-primary">Réserver maintenant</button>
+        
+          <div id="modal-4" class="modal-fourmi">
+            <div class="regi-container">
+              <div class="clse-btn" onclick="closeModal('modal-4')">
+                <i class='bx bx-x'></i>
+              </div>
+              
+              <div class="galle-container">
+                <div class="bul-image">
+                  <img id="current-4" src="voiture/dasia-dostre.png" alt="Main Car Image">
+                </div>
+                <div class="bnails">
+                  <img src="voiture/dasia-dostre.png" alt="Car 1" class="thumb active" data-target="current-4">
+                  <img src="img/dacia_dostre/1.png" alt="Car 2" class="thumb" data-target="current-4">
+                  <img src="img/dacia_dostre/4.jpg" alt="Car 3" class="thumb" data-target="current-4">
+                </div>
+              </div>
+              
+              <div class="rester-right">
+                <h3>Service de Location</h3>
+                <form>
+                  <div style="display: flex; gap: 10px;">
+                    <div class="col">
+                        <label for="firstName-4" class="form-label">Nom</label>
+                        <input type="text" id="firstName-4" name="nom" class="form-control" placeholder=" NOM">
+                    </div>
+                    <div class="col">
+                        <label for="lastName-4" class="form-label">Prénom</label>
+                        <input type="text" id="lastName-4" name="prenom" class="form-control" placeholder="Prénom">
+                    </div>
+                </div>
+                <div class="mb-3">
+                  <label for="phone-4" class="form-label">Téléphone</label>
+                  <input type="tel" id="phone-4" name="telephone" class="form-control" placeholder="06 XXXXXXXX">
+              </div>
+              
+              <select name="type_vehicule" class="form-control" required>
+                 
+                  <option value="DACIA LOGANE">DACIA DUSTR</option>
+                 
+              </select>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <div class="col">
+                    <label for="startDate-4" class="form-label">Date de départ</label>
+                    <input type="text" id="startDate-4" name="date_depart" class="form-control flatpickr" placeholder="Date de départ">
+                </div>
+                <div class="col">
+                    <label for="returnDate-4" class="form-label">Date de retour</label>
+                    <input type="text" id="returnDate-4" name="date_retour" class="form-control flatpickr" placeholder="Date de retour">
+                </div>
+            </div>
+            <div class="che">
+              <label><input type="checkbox" name="lieu_different"> Lieu de retour différent</label>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary py-2">
+                <i class='bx bx-calendar-check'></i> Confirmer la réservation
+            </button>
+        </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--سيارة الخامسة-->
+        <div class="car-card">
+          <h2>SEAT LEON 2023</h2>
+          <p>Modèle 2023 | Compact Berline Automatique</p>
+          <img src="voiture/seat_leon.png" loading="lazy" alt="Dacia DUSTER">
+          <div class="details">
+            <span><i class='bx bxs-user-check'></i> 5</span>
+            <span><i class='bx bx-gas-pump'></i> | Diesel</span>
+            <span><i class='bx bx-sitemap'></i> | Automatique</span>
+          </div>
+          <p class="kilometrage">✔ Kilométrage illimité disponible</p>
+          <p class="price">400DH /jour | <span>550DH total</span></p>
+          <button onclick="openModal('modal-5')" class="btn-primary">Réserver maintenant</button>
+        
+          <div id="modal-5" class="modal-fourmi">
+            <div class="regi-container">
+              <div class="clse-btn" onclick="closeModal('modal-5')">
+                <i class='bx bx-x'></i>
+              </div>
+              
+              <div class="galle-container">
+                <div class="bul-image">
+                  <img id="current-5" src="voiture/seat_leon.png" alt="Main Car Image">
+                </div>
+                <div class="bnails">
+                  <img src="voiture/seat_leon.png" alt="Car 1" class="thumb active" data-target="current-5">
+                  <img src="img/seat_leon/1.jpg"  alt="Car 2" class="thumb" data-target="current-5">
+                  <img src="img/seat_leon/2.jpg" alt="Car 3" class="thumb" data-target="current-5">
+                </div>
+              </div>
+              
+              <div class="rester-right">
+                <h3>Service de Location</h3>
+                <form>
+                  <div style="display: flex; gap: 10px;">
+                    <div class="col">
+                        <label for="firstName-5" class="form-label">Nom</label>
+                        <input type="text" id="firstName-5" name="nom" class="form-control" placeholder=" NOM">
+                    </div>
+                    <div class="col">
+                        <label for="lastName-5" class="form-label">Prénom</label>
+                        <input type="text" id="lastName-5" name="prenom" class="form-control" placeholder="Prénom">
+                    </div>
+                </div>
+                <div class="mb-3">
+                  <label for="phone-5" class="form-label">Téléphone</label>
+                  <input type="tel" id="phone-5" name="telephone" class="form-control" placeholder="06 XXXXXXXX">
+              </div>
+              
+              <select name="type_vehicule" class="form-control" required>
+                 
+                  <option value="DACIA LOGANE">SEAT LEON</option>
+                 
+              </select>
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <div class="col">
+                    <label for="startDate-5" class="form-label">Date de départ</label>
+                    <input type="text" id="startDate-5" name="date_depart" class="form-control flatpickr" placeholder="Date de départ">
+                </div>
+                <div class="col">
+                    <label for="returnDate-5" class="form-label">Date de retour</label>
+                    <input type="text" id="returnDate-5" name="date_retour" class="form-control flatpickr" placeholder="Date de retour">
+                </div>
+            </div>
+            <div class="che">
+              <label><input type="checkbox" name="lieu_different"> Lieu de retour différent</label>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary py-2">
+                <i class='bx bx-calendar-check'></i> Confirmer la réservation
+            </button>
+        </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+      // فتح وإغلاق المودال
+      function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'flex';
+        initCarousel(modalId);
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+      }
+
+      // تهيئة معرض الصور لكل سيارة
+      function initCarousel(modalId) {
+        const modal = document.getElementById(modalId);
+        const current = modal.querySelector('.bul-image img');
+        const thumbnails = modal.querySelectorAll('.thumb');
+        
+        thumbnails.forEach((thumb) => {
+          thumb.addEventListener('click', function() {
+            // إزالة النشاط من جميع الصور المصغرة
+            thumbnails.forEach(img => img.classList.remove('active'));
+            // إضافة النشاط للصورة المحددة
+            this.classList.add('active');
+            // تغيير الصورة الرئيسية
+            fadeToImage(this.src, current);
+          });
+        });
+      }
+
+      // تأثير التلاشي عند تغيير الصورة
+      function fadeToImage(src, currentImage) {
+        currentImage.classList.add('fade');
+        setTimeout(() => {
+          currentImage.src = src;
+          currentImage.classList.remove('fade');
+        }, 300);
+      }
+
+      // تهيئة Flatpickr لجميع حقول التاريخ
+      document.addEventListener('DOMContentLoaded', function() {
+        // تهيئة حقول التاريخ لكل سيارة
+        flatpickr("#startDate-1", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+
+        flatpickr("#returnDate-1", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+
+        flatpickr("#startDate-2", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+
+        flatpickr("#returnDate-2", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+
+        flatpickr("#startDate-3", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+
+        flatpickr("#returnDate-3", {
+          dateFormat: "Y-m-d H:i",
+          enableTime: true,
+          time_24hr: true
+        });
+      });
+      flatpickr("#startDate-4", {
+        dateFormat: "Y-m-d H:i",
+        enableTime: true,
+        time_24hr: true
+      });
+
+      flatpickr("#returnDate-4", {
+        dateFormat: "Y-m-d H:i",
+        enableTime: true,
+        time_24hr: true
+      });
+      flatpickr("#startDate-5", {
+        dateFormat: "Y-m-d H:i",
+        enableTime: true,
+        time_24hr: true
+      });
+
+      flatpickr("#returnDate-5", {
+        dateFormat: "Y-m-d H:i",
+        enableTime: true,
+        time_24hr: true
+      });
+      // القائمة الجانبية
+      let sidebar = document.querySelector(".sidebar");
+      let sidebarBtn = document.querySelector(".sidebarBtn");
+      sidebarBtn.onclick = function () {
+        sidebar.classList.toggle("active");
+        sidebarBtn.classList.toggle("bx-menu-alt-right");
+        sidebarBtn.classList.toggle("bx-menu");
+      };
+    </script>
+  </body>
+</html>
